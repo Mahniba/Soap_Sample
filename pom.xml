@@ -29,12 +29,13 @@
 		</dependency>
 		<!-- end::springws[] -->
 		
-		<!-- ✅ Added activation dependency here -->
+		<!-- Added activation dependency here -->
 		<dependency>
-			<groupId>javax.activation</groupId>
-			<artifactId>activation</artifactId>
-			<version>1.1.1</version>
-		</dependency>
+          <groupId>com.sun.activation</groupId>
+          <artifactId>jakarta.activation</artifactId>
+          <version>1.2.2</version>
+        </dependency>
+
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
