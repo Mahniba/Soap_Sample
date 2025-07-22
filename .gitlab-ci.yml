@@ -1,0 +1,39 @@
+stages:
+  - build
+  - test
+  - package
+  - deploy
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+cache:
+  paths:
+    - .m2/repository
+
+
+build:
+  stage: build
+  image: maven:3.8.7-jdk-17
+  script:
+    - echo "Building the project"
+    - mvn compile
+
+test:
+  stage: test
+  image: maven:3.8.7-jdk-17
+  script:
+    - echo "Running tests"
+    - mvn test
+
+package:
+  stage: package
+  image: maven:3.8.7-jdk-17
+  script:
+    - echo "Packaging the application"
+    - mvn package
+  artifacts:
+    paths:
+      - target/*.jar
+
+
