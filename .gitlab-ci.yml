@@ -12,19 +12,19 @@ cache:
 
 build:
   stage: build
-  image: maven:3.8.7-eclipse-temurin-17
+  image: maven:3.8.7-openjdk-8
   script:
     - mvn compile
 
 test:
   stage: test
-  image: maven:3.8.7-eclipse-temurin-17
+  image: maven:3.8.7-openjdk-8
   script:
     - mvn test
 
 package:
   stage: package
-  image: maven:3.8.7-eclipse-temurin-17
+  image: maven:3.8.7-openjdk-8
   script:
     - mvn package
   artifacts:
